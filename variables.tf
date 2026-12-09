@@ -31,7 +31,7 @@ EOT
         (length(v.schema_definition) >= 1 && length(v.schema_definition) <= 170000) && (can(regex(".*\\S.*", v.schema_definition)))
       )
     ])
-    error_message = "all of: must be between 1 and 170000 characters"
+    error_message = "all of: must be between 1 and 170000 characters; must match .*\\S.*"
   }
   validation {
     condition = alltrue([
@@ -39,7 +39,7 @@ EOT
         (length(v.schema_name) >= 1 && length(v.schema_name) <= 255) && (can(regex("[0-9A-Za-z_$#-]+$", v.schema_name)))
       )
     ])
-    error_message = "all of: must be between 1 and 255 characters"
+    error_message = "all of: must be between 1 and 255 characters; must match [0-9A-Za-z_$#-]+$"
   }
   # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
